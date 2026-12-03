@@ -1,0 +1,21 @@
+id,name,category,stock,min_threshold,price,supplier_id
+1,Miniket Rice,Rice,500,250,65.0,1
+2,Basmati Rice,Rice,80,150,140.0,1
+3,Atta Flour,Rice,600,200,55.0,1
+4,Lentils,Rice,120,100,120.0,1
+5,Soybean Oil,Oil & Spice,120,200,170.0,2
+6,Mustard Oil,Oil & Spice,110,100,220.0,2
+7,Turmeric,Oil & Spice,300,150,40.0,2
+8,Chili Powder,Oil & Spice,90,80,60.0,2
+9,Tea Leaves,Beverages,350,100,90.0,3
+10,Instant Coffee,Beverages,450,150,120.0,3
+11,Orange Juice,Beverages,140,100,35.0,3
+12,Mineral Water,Beverages,40,120,20.0,3
+13,Biscuits,Snacks,35,80,25.0,4
+14,Chips,Snacks,250,100,20.0,4
+15,Noodles,Snacks,900,300,15.0,4
+16,Chocolate,Snacks,70,60,50.0,4
+17,Dish Soap,Household,400,200,45.0,5
+18,Laundry Powder,Household,180,100,95.0,5
+19,Tissue Box,Household,110,50,30.0,5
+20,Toothpaste,Household,25,40,80.0,5

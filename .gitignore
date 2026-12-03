@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Testing & IDE
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+
+# OS & temporary database files
+.DS_Store
+Thumbs.db
+*.duckdb
+*.duckdb.wal
