@@ -2,8 +2,7 @@
 
 StockSense is a **multi-agent inventory assistant** built with **LangGraph** and **LangChain**. Ask questions about products, stock, suppliers and sales in English or Bangla, and let a restock agent draft supplier purchase orders that wait for manager approval before anything is finalized.
 
-Live Demo: [https://your-app-name.streamlit.app](https://your-app-name.streamlit.app)
-
+Live Demo: [https://stocksenseinventory.streamlit.app/](https://stocksenseinventory.streamlit.app/)
 ## Interface
 
 <table>
