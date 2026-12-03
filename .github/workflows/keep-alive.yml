@@ -9,8 +9,23 @@ on:
 jobs:
   ping:
     runs-on: ubuntu-latest
+
     steps:
       - name: Visit Streamlit App
         run: |
-          curl -L --fail --silent --show-error \
-            https://stocksenseinventory.streamlit.app/
+          python - <<'PY'
+          import requests
+
+          url = "https://stocksenseinventory.streamlit.app/"
+
+          response = requests.get(
+              url,
+              timeout=30,
+              allow_redirects=True,
+          )
+
+          print("Status:", response.status_code)
+          print("Final URL:", response.url)
+
+          response.raise_for_status()
+          PY
