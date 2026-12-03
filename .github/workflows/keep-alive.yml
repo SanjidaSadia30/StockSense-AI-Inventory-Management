@@ -1,4 +1,3 @@
-
 name: Streamlit Keep Alive
 
 on:
@@ -11,21 +10,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Visit Streamlit App
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Open the app in a browser
         run: |
           python - <<'PY'
-          import requests
+          from playwright.sync_api import sync_playwright
 
-          url = "https://stocksenseinventory.streamlit.app/"
+          URL = "https://stocksenseinventory.streamlit.app/"
 
-          response = requests.get(
-              url,
-              timeout=30,
-              allow_redirects=True,
-          )
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(URL, timeout=60000)
+              page.wait_for_timeout(8000)
 
-          print("Status:", response.status_code)
-          print("Final URL:", response.url)
+              wake = page.get_by_role("button", name="Yes, get this app back up!")
+              if wake.count() > 0:
+                  print("App was asleep, waking it up")
+                  wake.click()
 
-          response.raise_for_status()
+              app = page.frame_locator('iframe[title="streamlitApp"]')
+              app.get_by_text("Inventory Command Center").wait_for(timeout=120000)
+              print("App is awake")
+              browser.close()
           PY
